@@ -1,0 +1,163 @@
+:root {
+  --main-bg: #f3f7fa;
+  --card-bg: #fff;
+  --shadow-light: #e9eef7;
+  --shadow-dark: #d1d8e7;
+  --primary: #4A90E2;
+  --accent: #ff948c;
+  --text: #252642;
+  --text-light: #5f6c7b;
+  --radius: 18px;
+}
+
+body {
+  background: var(--main-bg);
+  font-family: 'Montserrat', sans-serif;
+  margin: 0;
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1150px;
+  margin: 2.5rem auto;
+  padding: 1rem;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 2rem;
+  justify-content: space-between;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 2.2rem;
+  letter-spacing: 1px;
+}
+
+.student-info {
+  font-size: 1.1rem;
+  color: var(--text-light);
+  margin-bottom: 2rem;
+  line-height: 1.5;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+  margin-bottom: 2.5rem;
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: 8px 8px 15px var(--shadow-light), -8px -8px 20px var(--shadow-dark);
+  padding: 1.7rem 1.2rem 1.2rem 1.2rem;
+  position: relative;
+  transition: box-shadow 0.2s;
+}
+
+.card h2 {
+  font-size: 1.1rem;
+  margin: 0 0 1rem 0;
+  color: var(--primary);
+  letter-spacing: 0.5px;
+}
+
+.stat-val {
+  font-size: 2.2rem;
+  font-weight: bold;
+  color: var(--accent);
+}
+
+.mt {
+  margin-top: 1.5rem;
+}
+
+.marks-table,
+.attendance-table,
+.pomodoro-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.9rem;
+  background: none;
+}
+
+.marks-table th,
+.marks-table td,
+.attendance-table th,
+.attendance-table td,
+.pomodoro-table th,
+.pomodoro-table td {
+  padding: 10px;
+  border-bottom: 1px solid #efefef;
+  text-align: left;
+  font-size: 0.97rem;
+}
+
+.marks-table th,
+.attendance-table th,
+.pomodoro-table th {
+  color: var(--primary);
+  font-weight: 600;
+  background: var(--main-bg);
+}
+
+.chip {
+  display: inline-block;
+  border-radius: 14px;
+  padding: 3px 10px;
+  font-size: 0.87em;
+  background: #eceff1;
+  color: var(--primary);
+  margin-right: 5px;
+}
+
+.flex-row {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+
+select,
+input[type='date'],
+input[type='text'],
+input[type='number'] {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid #e0e4ec;
+  font-size: 1rem;
+  background: #f8fafc;
+  margin-right: 1rem;
+  outline: none;
+}
+
+button {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  padding: 8px 15px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background 0.17s;
+}
+
+button:hover {
+  background: #2667a9;
+}
+
+@media (max-width: 800px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+  .header {
+    flex-direction: column;
+    gap: 1rem;
+  }
+}

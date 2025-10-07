@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Teacher Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat:600,400&display=swap" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Teacher Dashboard</h1>
+      <div id="teacherInfo" class="teacher-info"></div>
+    </header>
+
+    <section class="dashboard-column" id="dashboardStats">
+      <div class="card" id="statsCard">
+        <h2>Your Stats</h2>
+        <div class="flex-row stats-row" id="statsRow">
+          <div><span class="stat-val" id="totalStudents">...</span><br>Total Students</div>
+          <div><span class="stat-val" id="totalClasses">...</span><br>Total Classes</div>
+          <div><span class="stat-val" id="totalSubjects">...</span><br>Total Subjects</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Recent Tests</h2>
+        <table class="table" id="recentTestsTable">
+          <thead>
+            <tr>
+              <th>Test Name</th>
+              <th>Subject</th>
+              <th>Class-Section</th>
+              <th>Date Conducted</th>
+              <th>Total Marks</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>Today's Attendance (%)</h2>
+        <table class="table" id="todayAttendanceTable">
+          <thead>
+            <tr>
+              <th>Class-Section</th>
+              <th>Present</th>
+              <th>Total</th>
+              <th>Percentage</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="dashboard-column">
+      <div class="card full-width">
+        <h2>Assigned Students</h2>
+        <div class="flex-row filters">
+          <input type="text" id="filterClass" placeholder="Class (optional)" />
+          <input type="text" id="filterSection" placeholder="Section (optional)" />
+          <button onclick="fetchStudents()">Filter</button>
+        </div>
+        <table class="table" id="studentsTable">
+          <thead>
+            <tr>
+              <th>Student ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Class</th>
+              <th>Section</th>
+              <th>Attendance %</th>
+              <th>Admission Date</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="dashboard-column">
+      <div class="card full-width">
+        <h2>Create New Test</h2>
+        <form id="createTestForm" onsubmit="createTest(event)">
+          <div class="form-group">
+            <label>Test Name: <input type="text" name="test_name" required /></label>
+            <label>Subject: <input type="text" name="subject" required /></label>
+            <label>Class: <input type="text" name="class" required /></label>
+            <label>Section: <input type="text" name="section" required /></label>
+            <label>Total Marks: <input type="number" name="total_marks" min="1" required /></label>
+            <label>Date Conducted: <input type="date" name="date_conducted" /></label>
+          </div>
+          <button type="submit">Create Test</button>
+          <div id="createTestMsg" class="message"></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="dashboard-column">
+      <div class="card full-width">
+        <h2>Analytics (Sample Data)</h2>
+        <div id="analyticsContainer"></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

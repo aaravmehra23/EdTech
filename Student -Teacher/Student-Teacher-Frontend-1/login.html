@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureAuth ⚡ Dashboard</title>
+    <!-- Link the custom CSS for the stylish UI -->
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <h1 class="logo">SecureAuth <span class="flash-icon">⚡</span></h1>
+        </header>
+
+        <div id="loading-spinner" class="hidden"></div>
+        <div id="message-box" class="message hidden"></div>
+
+        <!-- -------------------- Authentication View -------------------- -->
+        <div id="auth-view" class="card">
+            <div id="auth-tabs">
+                <button class="tab-btn active" data-view="login">Log In</button>
+                <button class="tab-btn" data-view="register">Register</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="login-form" autocomplete="off" class="form-section">
+                <p class="form-title">Access Your Account</p>
+                <div class="form-group">
+                    <label for="login-username">Username</label>
+                    <input type="text" id="login-username" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Log In</button>
+            </form>
+
+            <!-- Register Form -->
+            <form id="register-form" autocomplete="off" class="form-section hidden">
+                <p class="form-title">Create New Account</p>
+                <div class="form-group">
+                    <label for="reg-username">Username</label>
+                    <input type="text" id="reg-username" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-email">Email</label>
+                    <input type="email" id="reg-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-password">Password (min 6 chars)</label>
+                    <input type="password" id="reg-password" required>
+                </div>
+                <div class="form-group split">
+                    <div class="input-half">
+                        <label for="reg-first-name">First Name</label>
+                        <input type="text" id="reg-first-name" required>
+                    </div>
+                    <div class="input-half">
+                        <label for="reg-last-name">Last Name</label>
+                        <input type="text" id="reg-last-name" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="reg-role">Role</label>
+                    <select id="reg-role" required>
+                        <option value="">Select Role</option>
+                        <option value="student">Student</option>
+                        <option value="teacher">Teacher</option>
+                    </select>
+                </div>
+
+                <!-- Role-Specific Fields Container -->
+                <div id="role-fields-container" class="role-fields hidden">
+                    <!-- Student Fields -->
+                    <div id="student-fields" class="hidden">
+                        <div class="form-group split">
+                            <div class="input-half">
+                                <label for="stu-class">Class Name</label>
+                                <input type="text" id="stu-class" placeholder="e.g., Grade 10">
+                            </div>
+                            <div class="input-half">
+                                <label for="stu-section">Section</label>
+                                <input type="text" id="stu-section" placeholder="e.g., A">
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Teacher Fields -->
+                    <div id="teacher-fields" class="hidden">
+                        <div class="form-group">
+                            <label for="tch-subjects">Subjects (e.g., Math, Science)</label>
+                            <input type="text" id="tch-subjects">
+                        </div>
+                        <div class="form-group">
+                            <label for="tch-classes">Classes Assigned (e.g., 10A, 11B)</label>
+                            <input type="text" id="tch-classes">
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Register Account</button>
+            </form>
+        </div>
+
+        <!-- -------------------- Profile Dashboard View -------------------- -->
+        <div id="profile-dashboard" class="hidden">
+            <h2 id="welcome-message">Welcome, <span id="user-display-name">User!</span></h2>
+            
+            <div id="profile-details" class="card detail-card">
+                <p class="detail-title">User Profile Overview</p>
+                <div class="detail-row"><span class="detail-label">Username:</span> <span id="detail-username" class="detail-value"></span></div>
+                <div class="detail-row"><span class="detail-label">Email:</span> <span id="detail-email" class="detail-value"></span></div>
+                <div class="detail-row"><span class="detail-label">Full Name:</span> <span id="detail-full-name" class="detail-value"></span></div>
+                <div class="detail-row"><span class="detail-label">Role:</span> <span id="detail-role" class="detail-value"></span></div>
+                <div id="role-specific-details">
+                    <!-- Dynamic role data (class/subjects) will be inserted here -->
+                </div>
+            </div>
+
+            <div class="profile-actions-grid">
+                <!-- Update Profile Card (PUT /profile) -->
+                <div class="card action-card">
+                    <h3>Update Info</h3>
+                    <form id="update-profile-form">
+                        <div class="form-group">
+                            <label for="upd-first-name">First Name</label>
+                            <input type="text" id="upd-first-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="upd-last-name">Last Name</label>
+                            <input type="text" id="upd-last-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="upd-email">Email</label>
+                            <input type="email" id="upd-email" required>
+                        </div>
+                        <!-- Role-specific update fields will be dynamically added/hidden here (e.g., pomodoro_settings) -->
+                        <div id="update-role-fields"></div>
+                        
+                        <button type="submit" class="btn btn-secondary">Save Changes</button>
+                    </form>
+                </div>
+
+                <!-- Change Password Card (PUT /change-password) -->
+                <div class="card action-card">
+                    <h3>Change Password</h3>
+                    <form id="change-password-form">
+                        <div class="form-group">
+                            <label for="cp-current-password">Current Password</label>
+                            <input type="password" id="cp-current-password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cp-new-password">New Password</label>
+                            <input type="password" id="cp-new-password" required>
+                        </div>
+                        <button type="submit" class="btn btn-secondary">Change Password</button>
+                    </form>
+                </div>
+            </div>
+
+            <button id="logout-btn" class="btn btn-danger">Log Out</button>
+        </div>
+    </div>
+
+    <!-- Link the custom JavaScript file -->
+    <script src="login.js"></script>
+</body>
+</html>
